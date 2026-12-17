@@ -1,0 +1,32 @@
+{
+  "content_scripts": [
+    {
+      "all_frames": false,
+      "exclude_matches": [
+        "https://play.xbox.com/auth/*",
+        "https://www.xbox.com/*/xbox-game-pass/play-day-one*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "matches": [
+        "https://play.xbox.com/*",
+        "https://www.xbox.com/*/play*",
+        "https://www.xbox.com/*/auth/msa*"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN"
+    }
+  ],
+  "description": "Adaptação não oficial do Better xCloud para play.xbox.com: mouse e teclado como controle virtual, nuvem de configurações e atalhos. Sem Tampermonkey.",
+  "homepage_url": "https://github.com/augustomux/better-xcloud-play",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "manifest_version": 3,
+  "name": "Better xCloud Play (não oficial)",
+  "version": "6.7.13.28"
+}

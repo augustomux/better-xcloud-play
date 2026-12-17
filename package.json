@@ -1,0 +1,1 @@
+{"description":"Unofficial Better xCloud adaptation for play.xbox.com","engines":{"node":">=18"},"license":"MIT","name":"better-xcloud-play","private":true,"scripts":{"check":"node --check better-xcloud-play.user.js","test":"node tests/smoke.test.js"},"version":"6.7.13.28"}

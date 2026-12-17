@@ -1,0 +1,53 @@
+name: Bug report
+description: Report a problem with this unofficial play.xbox.com adaptation
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please report bugs for this fork here, not in the original Better xCloud repository.
+        Never post passwords, tokens, cookies, account email addresses, or sign-in links.
+  - type: input
+    id: version
+    attributes:
+      label: Script version
+      placeholder: 6.7.13.21
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and operating system
+      placeholder: Chrome 143 on Windows 11
+    validations:
+      required: true
+  - type: input
+    id: game
+    attributes:
+      label: Game and server region, if relevant
+      placeholder: Fortnite / Brazil South
+  - type: textarea
+    id: problem
+    attributes:
+      label: What happened?
+      description: Include steps to reproduce and what you expected instead.
+    validations:
+      required: true
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: Diagnostics
+      description: Paste the result of __BX_PLAY_DIAGNOSTICS() from F12 Console, if available.
+      render: json
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: The original Better xCloud is disabled
+          required: true
+        - label: I reloaded play.xbox.com after installing/updating
+          required: true
+        - label: I removed passwords, tokens, cookies, and account email from this report
+          required: true
