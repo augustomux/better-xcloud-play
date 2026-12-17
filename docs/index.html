@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Better xCloud Play — baixar e instalar</title>
+<meta name="description" content="Adaptação não oficial do Better xCloud para a interface atual do Xbox Cloud Gaming em play.xbox.com. Mouse e teclado como controle, scroll como RB/LB, no Chrome.">
+<style>
+  :root{
+    --bg:#0b0f0b; --bg2:#10160f; --card:#151d14; --card2:#1a2419;
+    --text:#eef4ec; --muted:#a9b8a6; --line:#263324;
+    --green:#52b043; --green-dark:#107c10; --green-bright:#9bf00b;
+    --warn-bg:#241d0d; --warn-line:#5c4a14; --warn-text:#f2d98c;
+    --radius:16px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:radial-gradient(1100px 520px at 50% -120px,#1d3319 0%,var(--bg) 58%);
+    color:var(--text); font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Ubuntu,sans-serif;
+  }
+  a{color:var(--green-bright)}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:920px;margin:0 auto;padding:0 20px 72px}
+  header{padding:64px 0 8px;text-align:center}
+  .cloud{font-size:56px;line-height:1;color:var(--green);text-shadow:0 0 34px rgba(82,176,67,.55)}
+  h1{margin:10px 0 6px;font-size:clamp(34px,6vw,54px);line-height:1.08;letter-spacing:-.5px}
+  h1 .play{color:var(--green-bright)}
+  .tagline{margin:0 auto;max-width:640px;color:var(--muted);font-size:clamp(16px,2.4vw,19px)}
+  .badges{margin:20px 0 0;display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+  .badge{border:1px solid var(--line);background:rgba(21,29,20,.8);color:var(--muted);
+    border-radius:999px;padding:4px 13px;font-size:13.5px}
+  .badge strong{color:var(--text);font-weight:600}
+  .cta{margin:36px auto 0;max-width:620px;background:linear-gradient(180deg,var(--card2),var(--card));
+    border:1px solid var(--line);border-radius:var(--radius);padding:28px 26px;text-align:center;
+    box-shadow:0 18px 44px rgba(0,0,0,.45)}
+  .btn{display:block;text-decoration:none;border-radius:12px;font-weight:700;transition:transform .12s,filter .12s}
+  .btn:hover{text-decoration:none;filter:brightness(1.08);transform:translateY(-1px)}
+  .btn-main{background:linear-gradient(180deg,var(--green),var(--green-dark));color:#fff;
+    font-size:20px;padding:17px 22px;box-shadow:0 8px 26px rgba(16,124,16,.45)}
+  .btn-main small{display:block;font-size:13.5px;font-weight:500;opacity:.88;margin-top:2px}
+  .btn-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+  .btn-alt{border:1px solid var(--line);background:rgba(11,15,11,.55);color:var(--text);
+    font-size:15.5px;padding:13px 14px}
+  .cta-note{margin:16px 0 0;color:var(--muted);font-size:14px}
+  code{background:#0a0f09;border:1px solid var(--line);border-radius:6px;
+    padding:1px 7px;font:13.5px ui-monospace,SFMono-Regular,Consolas,monospace;color:#cde8c4;white-space:nowrap}
+  section{margin-top:52px}
+  h2{font-size:clamp(22px,3.6vw,28px);margin:0 0 6px;letter-spacing:-.3px}
+  .sub{color:var(--muted);margin:0 0 20px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+  .card .ico{font-size:26px;line-height:1}
+  .card h3{margin:10px 0 5px;font-size:17px}
+  .card p{margin:0;color:var(--muted);font-size:15px}
+  ol.steps{margin:0;padding:0;list-style:none;counter-reset:passo}
+  ol.steps li{counter-increment:passo;position:relative;background:var(--card);
+    border:1px solid var(--line);border-radius:var(--radius);padding:16px 20px 16px 66px;margin-bottom:10px}
+  ol.steps li::before{content:counter(passo);position:absolute;left:18px;top:15px;width:32px;height:32px;
+    border-radius:50%;background:var(--green-dark);color:#fff;font-weight:700;
+    display:flex;align-items:center;justify-content:center}
+  ol.steps strong{color:var(--text)}
+  ol.steps span{color:var(--muted)}
+  .keys{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+  .key{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:15px 17px}
+  .key b{display:block;font-size:16px}
+  .key span{color:var(--muted);font-size:14px}
+  .warn{background:var(--warn-bg);border:1px solid var(--warn-line);border-radius:var(--radius);
+    padding:18px 22px;color:var(--warn-text);font-size:15px}
+  .warn strong{color:#ffe9a8}
+  footer{margin-top:60px;padding-top:26px;border-top:1px solid var(--line);
+    color:var(--muted);font-size:14.5px;text-align:center}
+  footer p{margin:6px 0}
+  @media (max-width:560px){
+    header{padding-top:44px}
+    .btn-row{grid-template-columns:1fr}
+    .cta{padding:22px 18px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="cloud" aria-hidden="true">☁</div>
+    <h1>Better xCloud <span class="play">Play</span></h1>
+    <p class="tagline">O Better xCloud funcionando na interface atual do Xbox Cloud Gaming,
+      em <strong>play.xbox.com</strong> — com mouse e teclado como controle.</p>
+    <div class="badges">
+      <span class="badge">Versão <strong>6.7.13.28</strong></span>
+      <span class="badge">Navegador <strong>Chrome</strong></span>
+      <span class="badge">iOS <strong>não tem</strong></span>
+      <span class="badge">Grátis · código aberto (MIT)</span>
+    </div>
+  </header>
+
+  <div class="cta">
+    <a class="btn btn-main" href="https://raw.githubusercontent.com/augustomux/better-xcloud-play/main/better-xcloud-play.user.js">
+      ⬇ Instalar o código JS
+      <small>better-xcloud-play.user.js · instala pelo Tampermonkey</small>
+    </a>
+    <div class="btn-row">
+      <a class="btn btn-alt" href="https://github.com/augustomux/better-xcloud-play/archive/refs/heads/main.zip">⬇ Baixar extensão do Chrome (ZIP)</a>
+      <a class="btn btn-alt" href="https://github.com/augustomux/better-xcloud-play">Ver o código no GitHub</a>
+    </div>
+    <p class="cta-note">Precisa da extensão <strong>Tampermonkey</strong> instalada no Chrome.
+      Se você usa o Better xCloud original, <strong>desative-o</strong> antes — rodar os dois juntos causa conflito.</p>
+  </div>
+
+  <section>
+    <h2>O problema que ele resolve</h2>
+    <p class="sub">O Better xCloud original foi feito para o endereço antigo, <code>xbox.com/play</code>.
+      Na interface atual, <code>play.xbox.com</code>, ele pode nem carregar — e quem joga sem controle fica travado
+      na tela de “controle não detectado”. Esta adaptação mantém o núcleo original e adiciona a camada que
+      faz tudo funcionar no site novo, <strong>no Chrome</strong>. Para <strong>iOS não há versão</strong>.</p>
+    <div class="grid">
+      <div class="card">
+        <div class="ico">🖱️</div>
+        <h3>Mouse + teclado como controle</h3>
+        <p>Controle virtual com perfis por jogo, mira ajustável (sensibilidade, curva, zona morta) e tudo remapeável.</p>
+      </div>
+      <div class="card">
+        <div class="ico">🎡</div>
+        <h3>Scroll vira botão de controle</h3>
+        <p>A roda do mouse emula <strong>RB</strong> (cima) e <strong>LB</strong> (baixo), remapeável por jogo — e a página fica travada durante o jogo, sem a barra de rolagem atrapalhar.</p>
+      </div>
+      <div class="card">
+        <div class="ico">☁️</div>
+        <h3>Nuvem que se esconde</h3>
+        <p>O botão de configurações fica escondido na borda direita e aparece quando o mouse passa por lá. Painel em português, com guia de primeira abertura.</p>
+      </div>
+      <div class="card">
+        <div class="ico">📺</div>
+        <h3>Servidor, região e resolução</h3>
+        <p>As configurações do Better xCloud original — servidor, resolução, bitrate e estatísticas — acessíveis no site novo, antes de iniciar o jogo.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Como instalar (Tampermonkey)</h2>
+    <p class="sub">O caminho mais simples, com atualização automática.</p>
+    <ol class="steps">
+      <li><strong>Instale o Tampermonkey</strong> <span>— a extensão gratuita na Chrome Web Store.</span></li>
+      <li><strong>Desative o Better xCloud original</strong> <span>se ele estiver instalado, para não conflitar.</span></li>
+      <li><strong>Clique em “Instalar o código JS”</strong> <span>no botão verde aqui em cima e confirme a instalação no Tampermonkey.</span></li>
+      <li><strong>Abra <a href="https://play.xbox.com">play.xbox.com</a></strong> <span>, entre na sua conta e recarregue a página. A nuvem verde aparece na borda direita.</span></li>
+      <li><strong>Configure antes de jogar</strong> <span>com <code>Alt+B</code> (servidor e resolução) e entre no jogo com <code>Alt+G</code> para capturar o mouse.</span></li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Alternativa: extensão do Chrome</h2>
+    <p class="sub">O mesmo código, sem Tampermonkey.</p>
+    <ol class="steps">
+      <li><strong>Baixe o ZIP do projeto</strong> <span>no botão “Baixar extensão do Chrome (ZIP)” e descompacte.</span></li>
+      <li><strong>Abra <code>chrome://extensions</code></strong> <span>e ligue o <strong>Modo do desenvolvedor</strong>, no canto superior direito.</span></li>
+      <li><strong>Clique em “Carregar sem compactação”</strong> <span>e selecione a pasta <code>chrome-extension</code> de dentro do ZIP descompactado.</span></li>
+      <li><strong>Desative a versão do Tampermonkey</strong> <span>se tiver as duas — só uma pode rodar por vez.</span></li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Atalhos principais</h2>
+    <p class="sub">Todos podem ser remapeados no painel.</p>
+    <div class="keys">
+      <div class="key"><b>Alt+B</b><span>Configurações: servidor, região e resolução</span></div>
+      <div class="key"><b>Alt+K</b><span>Painel Nuvem X: atalhos e mira</span></div>
+      <div class="key"><b>Alt+G</b><span>Capturar / soltar o mouse no jogo</span></div>
+      <div class="key"><b>Alt+F</b><span>Tela cheia</span></div>
+      <div class="key"><b>Roda ↑ / ↓</b><span>RB / LB (remapeável)</span></div>
+      <div class="key"><b>W A S D + mouse</b><span>Mover e mirar</span></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="warn">
+      <strong>Projeto não oficial.</strong> O Better xCloud Play é uma adaptação comunitária, sem afiliação
+      com a Microsoft, o Xbox ou o autor original. Ele é baseado no
+      <a href="https://better-xcloud.github.io/">Better xCloud</a> de <strong>redphx</strong> (licença MIT) —
+      todos os créditos do projeto principal são dele. Quando o original oferecer suporte completo a
+      play.xbox.com, prefira o original e remova esta adaptação. A Microsoft pode mudar a interface a
+      qualquer momento, então nenhum funcionamento é garantido para toda conta, região e jogo.
+    </div>
+  </section>
+
+  <footer>
+    <p><a href="https://github.com/augustomux/better-xcloud-play">Repositório no GitHub</a> ·
+       <a href="https://github.com/augustomux/better-xcloud-play/issues">Reportar problema</a> ·
+       <a href="https://better-xcloud.github.io/">Better xCloud original (redphx)</a></p>
+    <p>Better xCloud Play 6.7.13.28 · adaptação para play.xbox.com no Chrome · iOS não tem</p>
+  </footer>
+
+</div>
+</body>
+</html>
